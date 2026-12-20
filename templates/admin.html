@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SupportAI Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>SupportAI Admin</h2>
+        <div>
+            <a href="/admin">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <h1>Customer Support Dashboard</h1>
+    <p>Manage and monitor customer complaints.</p>
+
+    <hr>
+
+    <h2>Complaint Summary</h2>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Complaints</h3>
+            <h2>{{ total_tickets }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Open Complaints</h3>
+            <h2>{{ open_tickets }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <h2>{{ in_progress_tickets }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Resolved</h3>
+            <h2>{{ resolved_tickets }}</h2>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- Category-wise Downloads -->
+
+    <h2>Download Category-wise Reports</h2>
+
+    <p>Export customer complaints by category for further analysis.</p>
+
+    <div class="download-section">
+
+        <div class="download-card">
+            <h3>Account Management</h3>
+            <a href="/download/account_management" class="download-btn">
+                ↓ Download Excel
+            </a>
+        </div>
+
+        <div class="download-card">
+            <h3>Invoice Lookup</h3>
+            <a href="/download/invoice_lookup" class="download-btn">
+                ↓ Download Excel
+            </a>
+        </div>
+
+        <div class="download-card">
+            <h3>Order Cancellation</h3>
+            <a href="/download/order_cancellation" class="download-btn">
+                ↓ Download Excel
+            </a>
+        </div>
+
+        <div class="download-card">
+            <h3>Order Modification</h3>
+            <a href="/download/order_modification" class="download-btn">
+                ↓ Download Excel
+            </a>
+        </div>
+
+        <div class="download-card">
+            <h3>Return & Refund</h3>
+            <a href="/download/return_refund" class="download-btn">
+                ↓ Download Excel
+            </a>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- All Customer Complaints -->
+
+    <h2>All Customer Complaints</h2>
+
+    <table>
+
+        <tr>
+            <th>Ticket ID</th>
+            <th>Customer Name</th>
+            <th>Order ID</th>
+            <th>Complaint</th>
+            <th>Predicted Category</th>
+            <th>Confidence</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+
+        {% for ticket in tickets %}
+
+        <tr>
+            <td>{{ ticket.ticket_id }}</td>
+            <td>{{ ticket.customer_name }}</td>
+            <td>{{ ticket.order_id }}</td>
+            <td>{{ ticket.message }}</td>
+            <td>{{ ticket.predicted_intent }}</td>
+            <td>{{ "%.2f"|format(ticket.confidence) }}%</td>
+
+            <td>
+                <form action="/update_status" method="POST">
+
+                    <input type="hidden"
+                           name="ticket_id"
+                           value="{{ ticket.ticket_id }}">
+
+                    <select name="status">
+                        <option value="Open"
+                            {% if ticket.status == "Open" %}selected{% endif %}>
+                            Open
+                        </option>
+
+                        <option value="In Progress"
+                            {% if ticket.status == "In Progress" %}selected{% endif %}>
+                            In Progress
+                        </option>
+
+                        <option value="Resolved"
+                            {% if ticket.status == "Resolved" %}selected{% endif %}>
+                            Resolved
+                        </option>
+                    </select>
+
+                    <button type="submit">Update</button>
+
+                </form>
+            </td>
+
+            <td>{{ ticket.created_at }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

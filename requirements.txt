@@ -1,0 +1,7 @@
+Flask
+tensorflow
+numpy
+scikit-learn
+gensim
+openpyxl
+python-dotenv

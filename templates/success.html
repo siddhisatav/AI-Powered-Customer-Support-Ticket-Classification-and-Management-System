@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint Submitted</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Complaint Submitted Successfully!</h1>
+
+    <p>Your complaint has been received and classified by our AI system.</p>
+
+    <h2>Ticket Details</h2>
+
+    <p><strong>Ticket ID:</strong> {{ ticket_id }}</p>
+    <p><strong>Customer Name:</strong> {{ customer_name }}</p>
+    <p><strong>Order ID:</strong> {{ order_id }}</p>
+    <p><strong>Predicted Category:</strong> {{ predicted_intent }}</p>
+    <p><strong>Confidence:</strong> {{ "%.2f"|format(confidence) }}%</p>
+    <p><strong>Status:</strong> Open</p>
+
+    <a href="/">Submit Another Complaint</a>
+
+</body>
+</html>

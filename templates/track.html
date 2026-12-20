@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Your Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Track Your Complaint</h1>
+
+    <p>Enter your Ticket ID to check your complaint status.</p>
+
+    <form action="/track" method="POST">
+
+        <label>Ticket ID:</label>
+
+        <input
+            type="text"
+            name="ticket_id"
+            placeholder="Enter your Ticket ID"
+            required
+        >
+
+        <button type="submit">Track Complaint</button>
+
+    </form>
+
+    {% if ticket %}
+
+        <h2>Complaint Details</h2>
+
+        <p><strong>Ticket ID:</strong> {{ ticket.ticket_id }}</p>
+        <p><strong>Category:</strong> {{ ticket.predicted_intent }}</p>
+        <p><strong>Status:</strong> {{ ticket.status }}</p>
+
+    {% elif searched %}
+
+        <p>No complaint found with this Ticket ID.</p>
+
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

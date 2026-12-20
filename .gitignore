@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local database
+database.db
+
+# Environment variables and secrets
+.env
+
+# Jupyter filess
+.ipynb_checkpoints/
+
+# VS Code settingss
+.vscode/

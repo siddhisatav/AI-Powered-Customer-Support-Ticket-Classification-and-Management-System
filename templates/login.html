@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="login-container">
+
+    <h1>Admin Login</h1>
+    <p>Please enter your credentials to access the dashboard.</p>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="/login" method="POST">
+        <div class="demo-credentials">
+        <h3>Recruiter Demo Access</h3>
+        <p>Use the credentials below to explore the Admin Dashboard.</p>
+
+        <p><strong>Email:</strong> demo@supportai.com</p>
+        <p><strong>Password:</strong> SupportAI@2026</p>
+    </div>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+    </div>
+
+</body>
+</html>

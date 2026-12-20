@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Support Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+    <h2>SupportAI</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/track">Track Complaint</a>
+        <a href="/login">Admin Login</a>
+    </div>
+</nav>
+
+    
+<div class="page-intro">
+    <h1>Customer Support Portal</h1>
+
+    <p>Your experience matters to us. We value your trust and want to make things right. Share your experience or tell us what went wrong, and our support team will review your concern and take the necessary action to assist you.</p>
+
+    <p><strong>We're listening, and we're here to help.</strong></p>
+</div>
+
+<div class="support-layout">
+
+    <!-- Left: Complaint Form -->
+    <form action="/submit" method="POST">
+
+        <h2>Share Your Concern</h2>
+        <p>Please provide the details below so our team can review your request.</p>
+
+        <label>Your Name</label>
+        <input type="text" name="customer_name"
+               placeholder="Enter your full name" required>
+
+        <label>Order ID</label>
+        <input type="text" name="order_id"
+               placeholder="e.g. ORD123456" required>
+
+        <label>How can we assist you?</label>
+        <textarea name="message" rows="5"
+                  placeholder="Please describe your experience or concern in detail..."
+                  required></textarea>
+
+        <button type="submit">Submit Your Concern</button>
+
+    </form>
+
+    <!-- Right: Information Card -->
+    <div class="support-info">
+
+        <h2>What Happens Next?</h2>
+
+        <p>We want you to feel confident that your concern is being taken seriously.</p>
+
+        <div class="info-item">
+            <h3>01. Share Your Concern</h3>
+            <p>Tell us about your experience by submitting the form.</p>
+        </div>
+
+        <div class="info-item">
+            <h3>02. AI-Powered Classification</h3>
+            <p>Our AI system identifies the category of your concern.</p>
+        </div>
+
+        <div class="info-item">
+            <h3>03. Team Review</h3>
+            <p>Your support request can be reviewed by our team.</p>
+        </div>
+
+        <div class="info-item">
+            <h3>04. Track Your Request</h3>
+            <p>Use your ticket ID to check the latest status of your concern.</p>
+        </div>
+
+        <div class="support-note">
+            Your trust matters. We're committed to making your support experience better.
+        </div>
+
+    </div>
+
+</div>
+
+
+    </form>
+
+</body>
+</html>
