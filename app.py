@@ -184,7 +184,7 @@ def predict_intent(text):
     )
 
     # Step 4: Predict intent using LSTM
-    prediction = model.predict(padded_sequence, verbose=0)
+    prediction = model(padded_sequence, training=False).numpy()
 
     # Step 5: Get predicted class
     predicted_index = np.argmax(prediction, axis=1)[0]
