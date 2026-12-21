@@ -25,7 +25,7 @@ app.secret_key = os.getenv("SECRET_KEY")
 # Define model folder path
 MODEL_DIR = "saved_models_"
 
-DATABASE = "database.db"
+DATABASE = os.getenv("DATABASE_PATH", "database.db")
 
 
 def get_db_connection():
