@@ -198,15 +198,6 @@ def predict_intent(text):
     return predicted_intent, confidence
 
 
-# Test the prediction function
-message = "I received the wrong product and want a replacement"
-
-intent, confidence = predict_intent(message)
-
-print("\nCustomer Message:", message)
-print("Predicted Intent:", intent)
-print("Confidence:", round(confidence, 2), "%")
-
 
 from flask import render_template
 
@@ -218,6 +209,7 @@ def home():
 
 @app.route("/submit", methods=["POST"])
 def submit():
+    print("SUBMIT ROUTE STARTED", flush=True)
 
     # Get customer details
     customer_name = request.form["customer_name"]
