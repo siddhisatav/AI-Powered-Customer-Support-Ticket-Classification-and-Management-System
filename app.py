@@ -1,4 +1,5 @@
 
+from email import message
 import os
 import pickle
 import numpy as np
@@ -217,7 +218,12 @@ def submit():
     message = request.form["message"]
 
     # Predict intent using LSTM
+    print("PREDICTION STARTED", flush=True)
+
     predicted_intent, confidence = predict_intent(message)
+
+    print("PREDICTION FINISHED", flush=True)
+    print("Predicted Intent:", predicted_intent, flush=True)
 
     # Generate unique ticket ID
     ticket_id = "TKT-" + uuid.uuid4().hex[:8].upper()
