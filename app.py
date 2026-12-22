@@ -15,6 +15,7 @@ from saved_models_.preprocessing import clean_text
 import sqlite3
 import uuid
 from datetime import datetime
+import tensorflow as tf
 
 # Initialize Flask application
 app = Flask(__name__)
@@ -135,7 +136,8 @@ def insert_dummy_data():
 
 insert_dummy_data()
 
-
+tf.config.threading.set_intra_op_parallelism_threads(1)
+tf.config.threading.set_inter_op_parallelism_threads(1)
 # Load trained LSTM model
 model = load_model(
     os.path.join(MODEL_DIR, "model.keras")
