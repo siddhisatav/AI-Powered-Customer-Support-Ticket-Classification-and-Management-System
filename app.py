@@ -168,14 +168,13 @@ print("Intent classes:", label_encoder.classes_)
 
 
 def predict_intent(text):
-
-    # Step 1: Clean customer message
+    print("STEP 1: Cleaning text", flush=True)
     cleaned_text = clean_text(text)
 
-    # Step 2: Convert text into numerical sequence
+    print("STEP 2: Tokenizing text", flush=True)
     sequence = tokenizer.texts_to_sequences([cleaned_text])
 
-    # Step 3: Apply padding
+    print("STEP 3: Padding sequence", flush=True)
     padded_sequence = pad_sequences(
         sequence,
         maxlen=max_len,
@@ -183,21 +182,16 @@ def predict_intent(text):
         truncating="post"
     )
 
-    # Step 4: Predict intent using LSTM
+    print("STEP 4: Calling LSTM model", flush=True)
     prediction = model(padded_sequence, training=False).numpy()
 
-    # Step 5: Get predicted class
+    print("STEP 5: Model prediction completed", flush=True)
+
     predicted_index = np.argmax(prediction, axis=1)[0]
-
-    predicted_intent = label_encoder.inverse_transform(
-        [predicted_index]
-    )[0]
-
-    # Step 6: Calculate confidence
+    predicted_intent = label_encoder.inverse_transform([predicted_index])[0]
     confidence = float(np.max(prediction) * 100)
 
     return predicted_intent, confidence
-
 
 
 from flask import render_template
